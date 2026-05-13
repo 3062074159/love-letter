@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情书 · 致我的女孩</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            background: linear-gradient(135deg, #0b0b12, #1a1429);
+            color: #e0e0e0;
+            font-family: "微软雅黑", sans-serif;
+            padding: 60px 20px;
+            line-height: 1.8;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .container{
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        h1{
+            color: #e2b9ff;
+            font-size: 28px;
+            margin-bottom: 50px;
+            text-shadow: 0 0 10px rgba(226, 185, 255, 0.4);
+        }
+        .love-time-box {
+            margin-bottom: 45px;
+        }
+        .love-time-text {
+            font-size: 18px;
+            color: #ccc;
+        }
+        .time-num {
+            color: #e2b9ff;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-top: 15px;
+        }
+        .quote-text{
+            color: #c9b8e0;
+            font-size: 17px;
+            letter-spacing: 1px;
+            line-height: 2.2;
+            padding: 0 30px;
+            margin-bottom: 40px;
+        }
+
+        .scene-wrap {
+            position: relative;
+            height: 320px;
+        }
+        .scene{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            padding: 20px;
+            font-size: 16px;
+            line-height: 2.3;
+            color: #ddd;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scene.active{
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .btn-box{
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            align-items: center;
+        }
+        .btn{
+            padding: 10px 28px;
+            background: #c9a8ff;
+            color: #000;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            min-width: 110px;
+        }
+        .btn:hover{
+            background: #e2b9ff;
+        }
+        .hide{
+            display: none;
+        }
+
+        /* 画中画书信弹窗 */
+        .letter-modal{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11,11,18,0.97);
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+        .letter-scene-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            height: 420px;
+            margin-bottom: 30px;
+        }
+        .letter-scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            padding: 15px 20px;
+            font-size: 16px;
+            line-height: 2.6;
+            color: #eee;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: opacity 0.7s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .letter-scene.active {
+            opacity: 1;
+        }
+        .letter-btn-box {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .sakura{
+            position: fixed;
+            top: -10px;
+            color: #ffc0cb;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        @keyframes sakuraFall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100vh) translateX(-150px) rotate(360deg);
+                opacity: 0.7;
+            }
+        }
+        @keyframes sakuraFade {
+            0% { opacity: 0.7; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>致 我最爱的女孩✨</h1>
+
+        <div class="love-time-box">
+            <div class="love-time-text">不知不觉我们在一起</div>
+            <div class="time-num" id="loveTime"></div>
+        </div>
+
+        <div class="quote-text">
+            愿此番隔山相望的等候，终有繁花相拥的来日。
+        </div>
+
+        <!-- 已删除第二个场景，只剩3个 -->
+        <div class="scene-wrap">
+            <div class="scene active">
+                我会安静陪着你走过青涩学生岁月<br>
+                隔着山海，也满心皆是你
+            </div>
+            <div class="scene">
+                距离隔不开思念<br>
+                时间磨不掉真心<br>
+                我愿意把温柔和耐心都留给你
+            </div>
+            <div class="scene">
+                前路漫漫，有我陪你<br>
+                待到春暖花开时<br>
+                我们终会跨过山海，好好相逢
+            </div>
+        </div>
+
+        <div class="btn-box">
+            <button class="btn" id="prevBtn">上一页</button>
+            <button class="btn" id="nextBtn">下一页</button>
+            <button class="btn hide" id="openLetterBtn">打开书信</button>
+        </div>
+    </div>
+
+    <!-- 弹窗8页情书 无打字，直接淡入 -->
+    <div class="letter-modal" id="letterModal">
+        <div class="letter-scene-wrap">
+            <div class="letter-scene active">啦啦啦啦，刘喻菡，泥嚎哇！没想到吧，我用这种方式给你准备520的惊喜！这个网页是我敲着代码，一行一行亲手写出来的，这也是我第一次做网页喔，要是做得不够好看，可不许笑话我吖，嘻嘻。</div>
+            <div class="letter-scene">我设计这个网站有两个初衷，一个是用来给你写情书，另一个我们聪明的妹妹肯定早就猜到啦！没错，就是专门用来记录我们在一起的所有温柔时光，嘿嘿。</div>
+            <div class="letter-scene">我们的相识，是一场意外，更是天赐的缘分。上天把这么活泼可爱的你送到我身边，真不知道我上辈子是修了多大的福气哈哈哈。</div>
+            <div class="letter-scene">妹妹虽然年纪比我小，但我总能从你身上，看到一份难得的成熟。感情里难免会有患得患失，其实我也一样哈哈。你总说慢慢有点依赖我了，那我在这里跟你郑重保证：我永远不会离开你，愿意为你做任何事，满心满眼只忠于你一个人。所以呀，你尽管大胆依赖我就好。</div>
+            <div class="letter-scene">还有哦，不管什么时候，你需要我就尽管来找我。开心的事想分享，烦心的事想倾诉，我都会认真倾听、好好陪着你。只要你一开口，我就想放下所有事情奔向你。你的快乐我想珍藏，你的委屈我来扛起。我想做你永远可以依靠的肩膀，一直陪在你身边，不离不弃。</div>
+            <div class="letter-scene">真的好期待见面的那一天：一起手牵手散步，一起听歌，一起做饭，一起打闹玩乐。你开心，我们就一起肆无忌惮咧嘴大笑；你生气，可以随便朝我撒娇出气；你难过，就安安稳稳依偎在我怀里就好。想每天醒来，睁眼就能看到你的脸庞，也想带着你去看看世间所有风景。这样的日子，是不是也是你心里向往的爱情呀，嘿嘿。</div>
+            <div class="letter-scene">网上总有人说，异地恋长久不见面，爱意会慢慢变淡，温柔的情话也会变成冰冷的文字。其实我也会偷偷害怕，所以我一直在加倍努力，只想早点奔赴到你的生活里，好好陪在你身边。</div>
+            <div class="letter-scene">最后，想认认真真对我的妹妹说：我会好好用心、小心翼翼地呵护我们的感情，把我们的爱意一直好好经营下去。永远忠于你，永远偏爱你，往后余生，一直爱着你。爱你哦，mua！！！</div>
+        </div>
+        <div class="letter-btn-box">
+            <button class="btn hide" id="letterPrev">上一页</button>
+            <button class="btn" id="letterNext">下一页</button>
+            <button class="btn" id="closeLetterBtn">关闭返回</button>
+        </div>
+    </div>
+
+    <script>
+        // ✅ 这里是你们在一起的时间，可自行修改
+        const startDate = new Date("2026-05-06 00:00:00").getTime();
+        
+        function updateLoveTime() {
+            const now = Date.now();
+            let diff = now - startDate;
+
+            // 👇 修复时间计算，完全正确
+            const day = Math.floor(diff / (1000 * 60 * 60 * 24));
+            diff %= (1000 * 60 * 60 * 24);
+            
+            const hour = Math.floor(diff / (1000 * 60 * 60));
+            diff %= (1000 * 60 * 60);
+            
+            const min = Math.floor(diff / (1000 * 60));
+            diff %= (1000 * 60);
+            
+            const sec = Math.floor(diff / 1000);
+
+            // 补零
+            const format = (num) => num.toString().padStart(2, '0');
+            
+            document.getElementById("loveTime").innerText = 
+                `${day}天 ${format(hour)}时${format(min)}分${format(sec)}秒`;
+        }
+
+        updateLoveTime();
+        setInterval(updateLoveTime, 1000);
+
+        function createSakura() {
+            const sakura = document.createElement('div');
+            sakura.className = 'sakura';
+            sakura.innerHTML = '❀';
+            sakura.style.left = Math.random() * 100 + 'vw';
+            sakura.style.fontSize = Math.random() * 14 + 12 + 'px';
+            const fallDur = Math.random() * 6 + 7;
+            const stayDur = 2.5;
+            sakura.style.animation = `sakuraFall ${fallDur}s linear forwards, sakuraFade ${stayDur}s ease-in ${fallDur}s forwards`;
+            document.body.appendChild(sakura);
+            setTimeout(() => sakura.remove(), (fallDur + stayDur) * 1000);
+        }
+        setInterval(createSakura, 300);
+
+        const scenes = document.querySelectorAll('.scene');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const letterModal = document.getElementById('letterModal');
+        const closeLetterBtn = document.getElementById('closeLetterBtn');
+        let current = 0;
+        const total = scenes.length;
+
+        function checkBtn(){
+            if(current === 0){
+                prevBtn.classList.add('hide');
+                nextBtn.classList.remove('hide');
+                openLetterBtn.classList.add('hide');
+            }else if(current === 1){
+                prevBtn.classList.remove('hide');
+                nextBtn.classList.remove('hide');
+                openLetterBtn.classList.add('hide');
+            }else if(current === 2){
+                prevBtn.classList.remove('hide');
+                nextBtn.classList.add('hide');
+                openLetterBtn.classList.remove('hide');
+            }
+        }
+
+        function showScene(index){
+            scenes.forEach(item => item.classList.remove('active'));
+            scenes[index].classList.add('active');
+            current = index;
+            checkBtn();
+        }
+
+        nextBtn.onclick = () => {
+            if(current < total - 1) showScene(current + 1);
+        }
+        prevBtn.onclick = () => {
+            if(current > 0) showScene(current - 1);
+        }
+
+        // 情书分页 直接淡入 无打字
+        const letterScenes = document.querySelectorAll('.letter-scene');
+        const letterPrev = document.getElementById('letterPrev');
+        const letterNext = document.getElementById('letterNext');
+        let letterCurrent = 0;
+        const letterTotal = letterScenes.length;
+
+        function showLetterScene(index) {
+            letterScenes.forEach(item => item.classList.remove('active'));
+            letterScenes[index].classList.add('active');
+            letterCurrent = index;
+            letterPrev.classList.toggle('hide', letterCurrent === 0);
+            letterNext.classList.toggle('hide', letterCurrent === letterTotal - 1);
+        }
+
+        letterNext.onclick = () => {
+            if (letterCurrent < letterTotal - 1) showLetterScene(letterCurrent + 1);
+        }
+        letterPrev.onclick = () => {
+            if (letterCurrent > 0) showLetterScene(letterCurrent - 1);
+        }
+
+        openLetterBtn.onclick = () => {
+            letterModal.style.display = 'flex';
+            showLetterScene(0);
+        }
+        closeLetterBtn.onclick = () => {
+            letterModal.style.display = 'none';
+            letterCurrent = 0;
+        }
+
+        checkBtn();
+    </script>
+</body>
+</html>
